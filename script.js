@@ -122,9 +122,9 @@ giftBox.onclick = () => {
         memorySection.classList.add("show");
 
         const photos = [
-            "images/baby1.jpg",
-            "images/baby2.jpg",
-            "images/current.jpg"
+            "baby1.jpg",
+            "baby2.jpg",
+            "current.jpg"
         ];
 
         const captions = [
