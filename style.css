@@ -1,0 +1,926 @@
+/* ===================================
+   SPECIAL B'DAY V3
+   STYLE.CSS - PART 1
+=================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    overflow:hidden;
+
+    color:white;
+
+    background:#050816;
+
+}
+
+/* =========================
+   Background
+========================= */
+
+#background{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    radial-gradient(circle at top,
+    #243b72 0%,
+    #132445 40%,
+    #050816 100%);
+
+    z-index:-5;
+
+}
+
+/* =========================
+   Stars
+========================= */
+
+#stars{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-4;
+
+}
+
+.star{
+
+    position:fixed;
+
+    width:3px;
+
+    height:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    animation:twinkle 4.5s ease-in-out infinite;
+
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+
+        opacity:.25;
+
+        transform:scale(.8);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(1.4);
+
+    }
+
+}
+/* =========================
+   Shooting Stars
+========================= */
+
+.shooting-star{
+
+    position:fixed;
+
+    width:180px;
+
+    height:2px;
+
+    background:linear-gradient(
+        90deg,
+        rgba(255,255,255,0),
+        rgba(255,255,255,1),
+        rgba(255,255,255,0)
+    );
+
+    border-radius:999px;
+
+    box-shadow:
+        0 0 10px white,
+        0 0 20px #9fdcff,
+        0 0 35px white;
+
+    pointer-events:none;
+
+    z-index:99999;
+
+    animation:shoot 2.2s linear forwards;
+
+}
+
+@keyframes shoot{
+
+    from{
+
+        transform:
+        translateX(0)
+        translateY(0)
+        rotate(-35deg);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+        translateX(-1200px)
+        translateY(700px)
+        rotate(-35deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/* =========================
+   Moon
+========================= */
+
+.moon{
+
+    position:fixed;
+
+    top:60px;
+    right:55px;
+
+    width:130px;
+    height:130px;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+        0 0 35px white,
+        0 0 90px rgba(255,255,255,.45),
+        0 0 180px rgba(255,255,255,.15);
+
+    animation:
+        moonGlow 4s ease-in-out infinite alternate,
+        moonFloat 12s ease-in-out infinite;
+
+    z-index:-3;
+
+}
+
+@keyframes moonGlow{
+
+    from{
+        transform:translateY(0) scale(1);
+    }
+
+    to{
+        transform:translateY(0) scale(1.05);
+    }
+
+}
+
+@keyframes moonFloat{
+
+    0%,100%{
+        top:60px;
+    }
+
+    50%{
+        top:52px;
+    }
+
+}
+
+/* =========================
+   Hero
+========================= */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:25px;
+
+}
+
+.glass-card{
+
+    width:100%;
+
+    max-width:650px;
+
+    padding:50px;
+
+    text-align:center;
+
+    border-radius:28px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+    0 20px 45px rgba(0,0,0,.45);
+
+}
+
+.small{
+
+    color:#d7dfff;
+
+    letter-spacing:2px;
+
+    margin-bottom:18px;
+
+}
+
+.glass-card h1{
+
+    font-size:2.8rem;
+
+    margin-bottom:12px;
+
+}
+
+.glass-card h2{
+
+    color:#cbdcff;
+
+    margin-bottom:35px;
+
+    font-size:2rem;
+
+}
+
+/* =========================
+   Button
+========================= */
+
+#giftButton{
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:16px 38px;
+
+    border-radius:999px;
+
+    font-size:18px;
+
+    color:white;
+
+    background:
+    linear-gradient(90deg,
+    #4f8cff,
+    #8d6bff);
+
+    transition:.35s;
+
+}
+
+#giftButton:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 12px 30px rgba(79,140,255,.45);
+
+}
+
+/* =========================
+   Overlay
+========================= */
+
+#cinematicOverlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#02040d;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.8s;
+
+    z-index:9999;
+
+}
+
+#cinematicOverlay.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+/* =========================
+   Intro Text
+========================= */
+
+.introText{
+
+    font-size:2.5rem;
+
+    font-weight:700;
+
+    text-align:center;
+
+    opacity:0;
+
+    transform:scale(.8);
+
+    transition:.7s;
+
+}
+
+.introText.show{
+
+    opacity:1;
+
+    transform:scale(1);
+
+}
+
+/* =========================
+   Hidden
+========================= */
+
+.hidden{
+
+    display:none;
+
+}
+/* ===================================
+   SPECIAL B'DAY V5
+   STYLE.CSS - PART 2
+=================================== */
+
+/* ==========================
+   Luxury Gift Box
+========================== */
+
+.gift{
+    position:absolute;
+    left:50%;
+    top:75%;
+    transform:translate(-50%,-50%);
+   width:190px;
+    height:170px;
+
+    animation:
+        giftFloat 3s ease-in-out infinite,
+        giftGlow 2s ease-in-out infinite alternate;
+
+    cursor:pointer;
+}
+
+@keyframes giftFloat{
+    0%,100%{
+        transform:translate(-50%, -50%) translateY(0);
+    }
+    50%{
+        transform:translate(-50%, -50%) translateY(-8px);
+    }
+}
+
+@keyframes giftGlow{
+    from{
+        filter:drop-shadow(0 0 12px rgba(255,90,140,.3));
+    }
+    to{
+        filter:drop-shadow(0 0 35px rgba(255,90,140,.75));
+    }
+}
+
+/* Box */
+
+.box{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:180px;
+    height:125px;
+    border-radius:18px;
+    background:linear-gradient(180deg,#ff7da0,#ff4d79,#e62558);
+    box-shadow:
+        0 0 35px rgba(255,70,120,.6),
+        inset 0 2px 8px rgba(255,255,255,.35);
+}
+
+/* Lid */
+
+.lid{
+    position:absolute;
+    top:15px;
+    left:-5px;
+    width:190px;
+    height:38px;
+    border-radius:15px;
+    background:linear-gradient(#ffb3c7,#ff7fa4);
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+    transition:.8s;
+    z-index:5;
+}
+
+/* Vertical Ribbon */
+.ribbon-v{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    top:15px;
+    width:18px;
+    height:132px;      /* Ends exactly at bottom of box */
+    background:linear-gradient(
+        180deg,
+        #FFE98A,
+        #FFC400
+    );
+    border-radius:0 0 8px 8px;
+    z-index:6;
+}
+
+/* Horizontal Ribbon */
+
+.ribbon-h{
+    position:absolute;
+    top:68px;
+    left:0;
+    width:180px;
+    height:16px;
+    background:linear-gradient(90deg,#ffe884,#ffc400);
+    z-index:6;
+}
+
+/* Bow */
+
+.bow{
+    position:absolute;
+    top:-18px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:42px;
+    z-index:10;
+    filter:drop-shadow(0 0 10px rgba(255,80,120,.8));
+    animation:bowBounce 2s ease-in-out infinite;
+}
+
+@keyframes bowBounce{
+    0%,100%{
+        transform:translateX(-50%) rotate(0deg);
+    }
+    50%{
+        transform:translateX(-50%) rotate(6deg) scale(1.08);
+    }
+}
+.magic-light{
+    position:absolute;
+    left:50%;
+    top:60px;
+    transform:translateX(-50%);
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:white;
+    box-shadow:
+        0 0 40px #fff,
+        0 0 80px #ff8ac5,
+        0 0 150px #ff5fa2;
+    opacity:0;
+    pointer-events:none;
+}
+
+.open .magic-light{
+    animation:magicLight .8s ease forwards;
+}
+
+@keyframes magicLight{
+
+    0%{
+        opacity:0;
+        transform:translateX(-50%) scale(.2);
+    }
+
+    40%{
+        opacity:1;
+        transform:translateX(-50%) scale(8);
+    }
+
+    100%{
+        opacity:0;
+        transform:translateX(-50%) scale(14);
+    }
+
+}
+
+/* Open */
+
+.open .lid{
+    transform:translateY(-90px) rotate(-25deg);
+    opacity:0;
+}
+
+.open .bow{
+    transform:translateX(-50%) translateY(-90px) rotate(20deg);
+    opacity:0;
+    transition:.8s;
+}
+.open .ribbon-v{
+    opacity:0;
+    transition:.8s ease;
+}
+
+/* ==========================
+   Memory Section
+========================== */
+
+#memorySection{
+
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    background:#02040d;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:.8s ease;
+
+    z-index:99999;
+}
+
+#memorySection.show{
+
+    opacity:1;
+    visibility:visible;
+
+}
+
+.photoCard{
+    display:inline-block;
+
+    padding:14px;   /* was 10px */
+
+    border:3px solid rgba(255,255,255,.95);
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.08);
+
+    box-shadow:
+        0 0 30px rgba(255,255,255,.7),
+        0 0 60px rgba(255,255,255,.35);
+
+    animation:photoGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes photoGlow{
+
+    from{
+
+        box-shadow:
+            0 0 18px rgba(255,255,255,.35),
+            0 0 35px rgba(255,255,255,.15);
+
+    }
+
+    to{
+
+        box-shadow:
+            0 0 28px rgba(255,255,255,.7),
+            0 0 60px rgba(255,255,255,.28);
+
+    }
+
+}
+
+#memoryImage{
+
+    display:block;
+
+    width:280px;
+    max-width:82vw;
+
+    border-radius:16px;
+
+    opacity:0;
+
+    transform:
+        scale(.92)
+        translateY(20px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+
+}
+
+#memoryImage.show{
+
+    opacity:1;
+
+    transform:
+        scale(1)
+        translateY(0);
+
+}
+
+#memoryText{
+
+    margin-top:28px;
+
+    width:90%;
+    max-width:700px;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:1.25rem;
+
+    line-height:1.8;
+
+    opacity:0;
+
+    transition:.8s ease;
+
+}
+
+#memoryText.show{
+
+    opacity:1;
+
+}
+
+.finalMessage{
+
+    width:90%;
+    max-width:700px;
+
+    text-align:center;
+
+    line-height:1.8;
+
+    animation:fadeIn 1s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =========================
+   Hearts
+========================= */
+
+.heart{
+
+    position:fixed;
+
+    bottom:-40px;
+
+    font-size:24px;
+
+    animation:heartFloat 8s linear forwards;
+
+    pointer-events:none;
+
+}
+
+@keyframes heartFloat{
+
+    from{
+
+        transform:translateY(0);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-110vh) rotate(360deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media(max-width:768px){
+
+.glass-card{
+
+padding:32px 24px;
+
+}
+
+.glass-card h1{
+
+font-size:2rem;
+
+}
+
+.glass-card h2{
+
+font-size:1.6rem;
+
+}
+
+.introText{
+
+font-size:1.8rem;
+
+}
+
+#memoryImage{
+
+width:220px;
+
+}
+
+#memoryText{
+
+font-size:1rem;
+
+}
+
+.gift{
+
+width:145px;
+
+height:145px;
+
+}
+
+.box{
+
+width:145px;
+
+height:105px;
+
+}
+
+.ribbon-h{
+
+width:145px;
+
+}
+
+.lid{
+
+width:155px;
+
+}
+
+}
+/* ==========================
+   Magic Sparkles
+========================== */
+
+.magic-sparkle{
+
+    position:fixed;
+
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:#ffffff;
+
+    box-shadow:
+        0 0 8px #fff,
+        0 0 16px rgba(255,255,255,.8);
+
+    pointer-events:none;
+
+    z-index:999;
+
+    animation:magicSparkle 1.8s ease-out forwards;
+}
+
+.magic-sparkle::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    width:18px;
+    height:2px;
+
+    background:white;
+
+    transform:translate(-50%,-50%);
+}
+
+.magic-sparkle::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    width:2px;
+    height:18px;
+
+    background:white;
+
+    transform:translate(-50%,-50%);
+}
+
+@keyframes magicSparkle{
+
+    0%{
+        opacity:0;
+        transform:scale(.3);
+    }
+
+    25%{
+        opacity:1;
+        transform:scale(1);
+    }
+
+    100%{
+        opacity:0;
+        transform:
+            translateY(-45px)
+            scale(.2)
+            rotate(90deg);
+    }
+
+}
