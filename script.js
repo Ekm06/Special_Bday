@@ -122,10 +122,15 @@ giftBox.onclick = () => {
         memorySection.classList.add("show");
 
         const photos = [
-            "baby1.jpg",
-            "baby2.jpg",
-            "current.jpg"
-        ];
+    "baby1.jpg",
+    "baby2.jpg",
+    "current.jpg"
+];
+
+photos.forEach(src => {
+    const img = new Image();
+    img.src = src;
+});
 
         const captions = [
 
@@ -139,34 +144,35 @@ giftBox.onclick = () => {
 
         let index = 0;
 
-        function showPhoto(){
+        function showPhoto() {
 
-            memoryImage.classList.remove("show");
-            memoryText.classList.remove("show");
+    memoryImage.classList.remove("show");
+    memoryText.classList.remove("show");
 
-            setTimeout(()=>{
+    const img = new Image();
 
-                memoryImage.src = photos[index];
-                typeWriter(captions[index], memoryText);
+    img.onload = () => {
 
-                memoryImage.classList.add("show");
-                memoryText.classList.add("show");
+        memoryImage.src = img.src;
 
-                index++;
+        typeWriter(captions[index], memoryText);
 
-                if(index < photos.length){
+        memoryImage.classList.add("show");
+        memoryText.classList.add("show");
 
-                    setTimeout(showPhoto,4000);
+        index++;
 
-                }else{
-
-                    setTimeout(showFinalMessage,4000);
-
-                }
-
-            },500);
-
+        if (index < photos.length) {
+            setTimeout(showPhoto, 4000);
+        } else {
+            setTimeout(showFinalMessage, 4000);
         }
+
+    };
+
+    img.src = photos[index];
+
+}
 
         showPhoto();
 
