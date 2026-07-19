@@ -81,26 +81,21 @@ giftButton.addEventListener("click", () => {
 // Typewriter Function
 // ===============================
 
-function typeWriter(text, element, speed = 40){
+function typeWriter(text, element, speed = 40) {
 
-    element.innerHTML = "";
+    element.textContent = "";
 
     let i = 0;
 
-    const typing = setInterval(() => {
-
-        element.innerHTML += text.charAt(i);
-
-        i++;
-
-        if(i >= text.length){
-
-            clearInterval(typing);
-
+    function type() {
+        if (i < text.length) {
+            element.textContent = text.substring(0, i + 1);
+            i++;
+            setTimeout(type, speed);
         }
+    }
 
-    }, speed);
-
+    type();
 }
 
 // ------------------------------
